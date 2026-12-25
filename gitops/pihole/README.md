@@ -29,3 +29,10 @@ wifi briefly):
 ./scripts/switch-dns.sh router
 ./scripts/switch-dns.sh status
 ```
+
+To run it from any directory, install it as `~/.local/bin/switch-dns.sh` (a copy, so re-run after changes):
+
+```sh
+make install-script
+switch-dns.sh status
+```
