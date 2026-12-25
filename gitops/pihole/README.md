@@ -19,3 +19,20 @@ Once infisical is up, `manifests/infisical-secret.yaml` keeps `pihole-admin` in 
 `gitops/infisical/README.md`. Change it there: pihole and external-dns restart on their own
 (auto-reload), which is a short LAN dns outage since pihole runs one replica, and external-dns
 crash-loops until pihole is back.
+
+## Laptop DNS
+Switch the laptop's `Home_Internet` wifi profile between pihole and the router's DHCP DNS (reconnects
+wifi briefly):
+
+```sh
+./scripts/switch-dns.sh pihole
+./scripts/switch-dns.sh router
+./scripts/switch-dns.sh status
+```
+
+To run it from any directory, install it as `~/.local/bin/switch-dns.sh` (a copy, so re-run after changes):
+
+```sh
+make install-script
+switch-dns.sh status
+```
